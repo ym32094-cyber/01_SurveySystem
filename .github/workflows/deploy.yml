@@ -40,6 +40,19 @@ jobs:
           VITE_EMAILJS_ADMIN_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_ADMIN_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
+
+      - name: Check EmailJS environment
+        run: |
+          test -n "$VITE_EMAILJS_SERVICE_ID" && echo "SERVICE_ID: OK" || echo "SERVICE_ID: MISSING"
+          test -n "$VITE_EMAILJS_TEMPLATE_ID" && echo "TEMPLATE_ID: OK" || echo "TEMPLATE_ID: MISSING"
+          test -n "$VITE_EMAILJS_ADMIN_TEMPLATE_ID" && echo "ADMIN_TEMPLATE_ID: OK" || echo "ADMIN_TEMPLATE_ID: MISSING"
+          test -n "$VITE_EMAILJS_PUBLIC_KEY" && echo "PUBLIC_KEY: OK" || echo "PUBLIC_KEY: MISSING"
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_ADMIN_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_ADMIN_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
