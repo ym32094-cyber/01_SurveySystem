@@ -15,8 +15,8 @@ function CompletePage({ onTop }: CompletePageProps) {
 		</p>
 
 		<button
-		type="button"
-		onClick={() => window.location.href = 'https://ym32094-cyber.github.io/'}
+			type="button"
+			onClick={() => window.location.href = 'https://ym32094-cyber.github.io/'}
 		>
 		Portfolioへ戻る
 		</button>
